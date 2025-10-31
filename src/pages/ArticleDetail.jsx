@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router-dom'
 import { useArticles } from '../context/ArticlesContext.jsx'
 import ArticleCard from '../components/ArticleCard.jsx'
+import ActionsBar from '../components/ActionsBar.jsx'
 
 export default function ArticleDetail() {
   const { id } = useParams()
@@ -31,6 +32,7 @@ export default function ArticleDetail() {
         <div className="prose prose-invert max-w-none">
           <p>{article.content}</p>
         </div>
+        <ActionsBar initialLikes={article.likes} initialComments={article.comments} />
       </article>
 
       <aside className="lg:col-span-1 space-y-4">
