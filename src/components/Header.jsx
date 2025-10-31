@@ -2,12 +2,14 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useArticles } from '../context/ArticlesContext.jsx'
 import { useEffect, useState } from 'react'
 import { Sun, Moon } from 'lucide-react'
+import SubscribeModal from './SubscribeModal.jsx'
 
 export default function Header() {
   const { query, setQuery, setSelectedTag } = useArticles()
   const [localQuery, setLocalQuery] = useState(query)
   const navigate = useNavigate()
   const location = useLocation()
+  const [subscribeOpen, setSubscribeOpen] = useState(false)
 
   useEffect(() => {
     setLocalQuery(query)
@@ -21,6 +23,7 @@ export default function Header() {
   }
 
   return (
+    <>
     <header className="fixed top-0 left-0 right-0 z-40 border-b border-gray-300 dark:border-white/10 bg-white dark:bg-black/70 shadow-sm dark:shadow-none glass">
       <div className="container-responsive flex items-center justify-between py-4 gap-4">
         <Link to="/" className="font-semibold text-lg tracking-tight">
@@ -53,7 +56,13 @@ export default function Header() {
           <NavItem to="/">Home</NavItem>
           <NavItem to="/hot-news">Hot News</NavItem>
           <NavItem to="/learn">Learn</NavItem>
-          <NavItem to="/signup">Sign Up</NavItem>
+          <button
+            id="subscribe-open"
+            onClick={() => setSubscribeOpen(true)}
+            className="px-3 py-1 rounded-full border border-gray-300 dark:border-white/10 hover:border-accent transition-colors duration-200"
+          >
+            Subscribe
+          </button>
           <ThemeToggle />
         </nav>
 
@@ -85,6 +94,8 @@ export default function Header() {
         </form>
       </div>
     </header>
+    <SubscribeModal open={subscribeOpen} onClose={() => setSubscribeOpen(false)} />
+    </>
   )
 }
 
@@ -146,7 +157,9 @@ function MobileMenu() {
             <NavItem to="/">Home</NavItem>
             <NavItem to="/hot-news">Hot News</NavItem>
             <NavItem to="/learn">Learn</NavItem>
-            <NavItem to="/signup">Sign Up</NavItem>
+            <button onClick={() => setOpen(false)} className="text-left px-2 py-1 rounded hover:bg-gray-50 dark:hover:bg-white/10 transition-colors" onMouseDown={(e)=>e.preventDefault()}>
+              <span onClick={() => document.querySelector('#subscribe-open')?.click()}>Subscribe</span>
+            </button>
           </div>
         </div>
       )}
